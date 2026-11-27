@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R3 Company | Mais compradores no pátio da sua loja de carros</title>
+<meta name="description" content="Responda 3 perguntas rápidas e um especialista da R3 chama você no WhatsApp. Anúncio, resposta em segundos e visita marcada para lojas de carros.">
+<meta name="theme-color" content="#00262E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="R3 Company · Do anúncio ao pátio">
+<meta property="og:description" content="Mais compradores no seu pátio. Anúncio sozinho traz curioso. Com a R3, vira visita marcada. Responda 3 perguntas rápidas.">
+<meta property="og:image" content="https://r3companny.com.br/assets/og-r3.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/r3-simbolo-lime.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Pinnacle-ExtraBold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/Montserrat-Medium.woff" as="font" type="font/woff" crossorigin>
+<script>
+  // Antes de desenhar: quem já respondeu neste aparelho (ou a prévia com ?semmodal) vê a página direto, sem piscar a entrada.
+  // ?refazer (ou ?form) mostra a entrada de novo.
+  (function () { var q = location.search, h = document.documentElement;
+    try { if (!/[?&](refazer|form)\b/.test(q) && (/[?&]semmodal\b/.test(q) || localStorage.getItem('r3_lead_enviado') === '1')) h.className += ' pronto de-volta'; } catch (e) {} })();
+</script>
+<style>
+  /* Linguagem das landings da R3 (carros 22/11, v5 10/11, fumê 19/11, motos 22/11): herói teal, Pinnacle com o destaque lima
+     inclinado a -10°, rótulo com a estrada tracejada, cartão claro do formulário, aviso do WhatsApp, placas dos parceiros,
+     método na estrada com placas numeradas e o corte de 10° da perna do R. O que é novo aqui é a entrada de 3 telas. */
+  @font-face{font-family:Pinnacle;src:url(assets/fonts/Pinnacle-ExtraBold.woff) format("woff");font-weight:800;font-display:swap}
+  @font-face{font-family:Montserrat;src:url(assets/fonts/Montserrat-Medium.woff) format("woff");font-weight:500;font-display:swap}
+  @font-face{font-family:Montserrat;src:url(assets/fonts/Montserrat-Bold.woff) format("woff");font-weight:700;font-display:swap}
+  @font-face{font-family:Montserrat;src:url(assets/fonts/Montserrat-ExtraBold.woff) format("woff");font-weight:800;font-display:swap}
+  /* fontes reserva com as medidas da Montserrat e da Pinnacle (as mesmas da landing de 22/11): a troca de fonte não empurra a página */
+  @font-face{font-family:"Montserrat Fallback";src:local("Arial"),local("ArialMT");font-weight:400 600;size-adjust:111.97%;ascent-override:86.45%;descent-override:22.42%;line-gap-override:0%}
+  @font-face{font-family:"Montserrat Fallback";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:700 800;size-adjust:110.03%;ascent-override:87.98%;descent-override:22.81%;line-gap-override:0%}
+  @font-face{font-family:"Pinnacle Fallback";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:700 800;size-adjust:122.88%;ascent-override:81.38%;descent-override:18.72%;line-gap-override:0%}
+
+  :root{
+    --teal:#00333D; --teal-2:#0E4954; --deep:#00262E; --abyss:#001B21; --lima:#D6E30F; --off:#F1EEEE; --mist:#C5D5D7; --ink-2:#3E6B73;
+    --linha:rgba(0,51,61,.16); --linha-dk:rgba(197,213,215,.2); --borda:#D3CCC8; --erro:#A3261E; --curva:cubic-bezier(.23,1,.32,1);
+    --texto:Montserrat,"Montserrat Fallback",system-ui,sans-serif; --cartaz:Pinnacle,"Pinnacle Fallback",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  html{-webkit-text-size-adjust:100%}
+  body{font:500 16px/1.5 var(--texto);color:var(--teal);background:var(--deep);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+  .tab{font-variant-numeric:tabular-nums}
+  :focus-visible{outline:3px solid var(--lima);outline-offset:3px}
+  .claro :focus-visible{outline-color:var(--teal)}
+  h1,h2,h3{font-family:var(--cartaz);font-weight:800;line-height:1;letter-spacing:-.02em;text-wrap:balance}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+  /* destaque lima inclinado a -10° (o ângulo da perna do R), uma palavra curta por título */
+  .hl{position:relative;z-index:0;white-space:nowrap;color:var(--teal)}
+  .hl::before{content:"";position:absolute;left:-.08em;right:-.1em;top:.1em;bottom:0;background:var(--lima);transform:skewX(-10deg);z-index:-1}
+  /* o rótulo leva uma estrada tracejada em miniatura */
+  .rotulo{display:inline-flex;align-items:center;gap:12px;font:800 12px/1.3 var(--texto);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+  .rotulo::before{content:"";flex:none;width:36px;height:4px;background:repeating-linear-gradient(90deg,currentColor 0 9px,transparent 9px 15px)}
+  .escuro .rotulo{color:var(--lima)}
+  .btn{display:inline-flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:0 24px;border-radius:16px;font:800 18px/1.2 var(--texto);text-decoration:none;transition:background-color .15s}
+  .btn svg{width:22px;height:22px;flex:none;transition:transform .16s var(--curva)}
+  @media (hover:hover){.btn:hover svg{transform:translateX(4px)}}
+  .btn-teal{background:var(--teal);color:var(--lima)}
+  @media (hover:hover){.btn-teal:hover{background:var(--deep)}}
+  .btn-lima{background:var(--lima);color:var(--teal);box-shadow:0 22px 44px -22px rgba(214,227,15,.55)}
+  @media (hover:hover){.btn-lima:hover{background:#E3EE45}}
+  .escuro{background:var(--deep);color:var(--off)}
+  .claro{background:var(--off);color:var(--teal)}
+
+  /* ===== topo (logo) ===== */
+  .topo{padding:20px 0 0}
+  :root{--respiro:clamp(20px,calc(50dvh - 300px),120px);--logo:26px;--topo:calc(var(--respiro) + var(--logo))}
+  .topo img{height:26px;width:auto}
+
+  /* ===== entrada: uma tela só, fixa, sem rolar (Ítalo, 24/11/2026: "não pode rolar nem para baixo nem para cima").
+     Título curto em cima, o cartão das 3 telas no centro, nada embaixo. O título fica igual nas 3 telas e o cartão
+     começa sempre no mesmo lugar: só a resposta muda. ===== */
+  #pagina,.pagina-resto{display:none}
+  .pronto #pagina,.pronto .pagina-resto{display:block}
+  .pronto .entrada-wrap,.pronto #entrada{display:none}
+  /* a altura vem da tela menos o logo (--topo), sem depender de quem está em volta: a página trava e o rodapé fica fora */
+  html:not(.pronto),html:not(.pronto) body{height:100%;overflow:hidden;overscroll-behavior:none}
+  html:not(.pronto) .parc,html:not(.pronto) footer{display:none}
+  html:not(.pronto) .topo{height:var(--topo);overflow:hidden;padding-top:var(--respiro)}
+  html:not(.pronto) .topo img{margin:0 auto;height:var(--logo)}
+  .entrada-wrap{height:calc(100vh - var(--topo));height:calc(100dvh - var(--topo));display:flex;flex-direction:column}
+  /* o respiro de cima centraliza o conjunto na tela; se um dia não couber (celular deitado, teclado de app), rola só aqui dentro */
+  .entrada-wrap>.lado{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:16px 16px 8px}
+  .entrada-wrap>.lado::-webkit-scrollbar{display:none}
+  .copia{text-align:center}
+  .copia h1{font-size:min(32px,8.4vw);color:var(--off)}
+  /* a promessa é o desejo do dono; a frase de baixo é o argumento lógico, com o método inteiro (do anúncio à visita marcada), não uma etapa só */
+  .logica{font:600 16px/1.35 var(--texto);color:var(--mist);margin:8px auto 0;max-width:27em;text-wrap:balance}
+  .logica b{color:var(--off);font-weight:800}
+
+  #entrada{margin-top:14px;background:var(--off);color:var(--teal);border-radius:22px;padding:14px 18px 18px;box-shadow:0 40px 80px -40px rgba(0,0,0,.75)}
+  .prog{display:flex;align-items:center;gap:12px;min-height:36px}
+  #progresso{font:800 12px var(--texto);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+  /* o progresso é a estrada da marca: cada resposta deixa um trecho contínuo, e o fim é a R3 */
+  .estrada{flex:1;display:flex;gap:5px;height:7px}
+  .estrada i{flex:1;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(0,51,61,.22) 0 9px,transparent 0) 0 0/15px 100% round}
+  .estrada i::after{content:"";position:absolute;inset:0;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .32s var(--curva)}
+  [data-passo="1"] .estrada i:nth-child(1),[data-passo="2"] .estrada i:nth-child(2),[data-passo="3"] .estrada i:nth-child(3){background:linear-gradient(90deg,var(--teal) 0 9px,transparent 0) 0 0/15px 100% round}
+  [data-passo="2"] .estrada i:nth-child(-n+1)::after,[data-passo="3"] .estrada i:nth-child(-n+2)::after{transform:scaleX(1)}
+  .prog img{width:30px;height:auto;flex:none}
+
+  /* voltar: a seta pequena no canto do cartão, como na referência (o resumo das respostas saiu a pedido do Ítalo) */
+  .voltar{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-4px -6px -4px -12px;border-radius:12px;color:var(--teal)}
+  .voltar svg{width:22px;height:22px;transform:scaleX(-1)}
+  .voltar[hidden]{display:grid!important;visibility:hidden}
+  @media (hover:hover){.voltar:hover{background:rgba(0,51,61,.08)}}
+  .passo{border:0;min-width:0;margin-top:10px;animation:entra .2s var(--curva) both}
+  .passo legend{padding:0;width:100%}
+  .pergunta{font-size:26px;line-height:1.06;outline:none}
+  @keyframes entra{from{opacity:0;transform:translateX(16px)}}
+
+  .opcoes{display:grid;gap:8px;margin-top:12px}
+  .opcao{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 16px;background:#fff;border:1.5px solid var(--borda);border-radius:12px;font:700 18px/1.2 var(--texto);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .12s,border-color .12s,color .12s}
+  .opcao input{position:absolute;opacity:0;width:1px;height:1px}
+  .opcao svg{width:20px;height:20px;flex:none;color:var(--ink-2);transition:transform .16s var(--curva)}
+  @media (hover:hover){.opcao:hover{border-color:var(--teal)} .opcao:hover svg{transform:translateX(4px)}}
+  .opcao:has(input:checked){background:var(--teal);border-color:var(--teal);color:var(--off)}
+  .opcao:has(input:checked) svg{color:var(--lima);transform:translateX(4px)}
+  .opcao:has(input:focus-visible){outline:3px solid var(--teal);outline-offset:2px}
+  .apoio{font-size:13px;line-height:1.4;color:var(--ink-2);margin-top:10px}
+
+  .campo{margin-top:12px}
+  .campo label{display:block;font:700 13px var(--texto);color:var(--ink-2);margin-bottom:5px}
+  .campo input{width:100%;height:52px;padding:0 16px;font:700 18px var(--texto);color:var(--teal);background:#fff;border:1.5px solid var(--borda);border-radius:12px;transition:border-color .12s,box-shadow .12s}
+  .campo input::placeholder{color:#6E8A8F;font-weight:500}
+  .campo input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(0,51,61,.12)}
+  .erro-msg{display:none;font:700 13px/1.35 var(--texto);color:var(--erro);margin-top:4px}
+  .erro .erro-msg{display:block}
+  .erro input{border-color:var(--erro)}
+  .erro .opcao{border-color:rgba(163,38,30,.55)}
+  .nota{font-size:13px;line-height:1.4;color:var(--ink-2);margin-top:6px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .nota a{color:var(--teal);font-weight:700;text-underline-offset:3px}
+
+  .acoes{margin-top:14px}
+  #avancar{width:100%;min-height:54px}
+  /* nas telas de escolha, um toque na opção já avança (até na que já estava marcada): o botão só aparece para quem marca pelo teclado */
+  .entrada-wrap[data-tipo="escolha"]:not(.marcado) .acoes{display:none}
+
+  /* telas baixas (Safari do iPhone, iPhone SE, navegador do Instagram): o título encolhe antes do cartão */
+  @media (max-height:700px){
+    :root{--respiro:clamp(12px,calc(50dvh - 290px),56px)}
+    .entrada-wrap>.lado{padding-top:12px}
+    .copia h1{font-size:min(27px,7.4vw)} .logica{font-size:15px}
+    #entrada{margin-top:12px}
+    .pergunta{font-size:24px}
+    .opcao{min-height:48px;font-size:17px}
+    .campo input{height:50px}
+    #avancar{min-height:52px}
+  }
+  @media (max-height:600px){
+    :root{--respiro:clamp(8px,calc(50dvh - 270px),20px);--logo:22px}
+    .entrada-wrap>.lado{padding-top:6px}
+    .copia h1{font-size:min(24px,7vw)} .logica{font-size:13px;margin-top:4px}
+    .prog{min-height:32px} #entrada{margin-top:10px}
+    #entrada{padding:10px 16px 14px}
+    .passo{margin-top:6px}
+    .pergunta{font-size:22px}
+    .opcoes{gap:6px;margin-top:10px}
+    .opcao{min-height:44px;font-size:16px}
+    .campo{margin-top:8px}
+    .campo input{height:46px}
+    .acoes{margin-top:10px}
+    #avancar{min-height:48px}
+  }
+  /* teclado aberto em app que encolhe a tela, ou celular deitado: fica só o cartão */
+  @media (max-height:480px){ :root{--respiro:0px;--logo:0px} html:not(.pronto) .topo,.copia{display:none} }
+  /* teclado aberto no celular (o Safari não encolhe a página): sai o título e o cartão sobe, com o campo e o aviso à vista */
+  html.teclado{--respiro:0px;--logo:0px}
+  html.teclado .topo,html.teclado .copia{display:none}
+  html.teclado .entrada-wrap>.lado{padding-top:8px}
+  html.teclado #entrada{padding-top:8px} html.teclado .passo{margin-top:6px} html.teclado .pergunta{font-size:21px}
+  html.teclado .campo{margin-top:8px} html.teclado .campo input{height:46px}
+
+  /* ===== clientes parceiros em placa ===== */
+  .parc{background:var(--abyss);color:var(--off);padding:36px 0 40px}
+  .parc .rotulo{color:var(--lima)}
+  .placas{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+  .placa{text-align:center}
+  .pp{background:#F4F3EF;border:2.5px solid #0B2228;border-radius:10px;overflow:hidden;box-shadow:0 0 0 2px #F4F3EF}
+  .pp i{display:block;height:11px;background:var(--teal);position:relative}
+  .pp i::after{content:"";position:absolute;left:10px;top:4px;width:14px;height:3px;background:var(--lima);transform:skewX(-10deg)}
+  .pp b{display:block;font:800 clamp(12px,3.4vw,14px)/1 var(--cartaz);letter-spacing:0;text-transform:uppercase;color:#0B2228;padding:11px 4px 4px}
+  .pp em{display:block;font:800 12px/1 var(--texto);letter-spacing:.08em;text-transform:uppercase;font-style:normal;color:var(--ink-2);padding-bottom:9px}
+  .placa span{display:block;margin-top:10px;font-size:12px;font-weight:700;color:var(--mist);line-height:1.35}
+
+  /* ===== página depois da entrada ===== */
+  .conf{padding:26px 0 44px;overflow:hidden}
+  .conf .wrap{animation:entra .2s var(--curva) both}
+  #pronto{font-size:42px;color:var(--off);margin-top:18px;outline:none;overflow-wrap:anywhere}
+  .conf-txt{color:var(--mist);margin-top:14px;max-width:30em}
+  .de-volta .so-novo,html:not(.de-volta) .so-volta{display:none!important}
+  #seuWhats{white-space:nowrap;color:var(--off)}
+  #corrigir{display:flex;align-items:center;min-height:44px;font:700 14px var(--texto);color:var(--off);text-decoration:underline;text-underline-offset:3px}
+  .conf .btn{width:100%;margin-top:18px}
+  .destaque{margin-top:34px}
+  .zap .aspas{font:800 26px/1.08 var(--cartaz);letter-spacing:-.01em;color:var(--off);margin-bottom:6px}
+  .salve{font-size:14px;color:var(--mist);margin-top:12px}
+
+  .metodo{padding:56px 0 60px}
+  .metodo h2,.prova h2{font-size:34px;margin-top:16px}
+  .metodo .sub,.prova .sub{color:var(--ink-2);margin-top:12px;max-width:34em}
+  /* a estrada da marca: tracejada, com placas numeradas, até o símbolo da R3 */
+  .rota{list-style:none;position:relative;margin-top:34px;padding-left:66px}
+  .rota::before{content:"";position:absolute;left:0;top:0;bottom:44px;width:44px;border-radius:12px 12px 0 0;background:repeating-linear-gradient(180deg,var(--lima) 0 22px,transparent 22px 36px) center/5px 100% no-repeat,var(--teal)}
+  .rota::after{content:"";position:absolute;left:-14px;bottom:-14px;width:72px;height:72px;border-radius:50%;background:var(--teal) url(assets/r3-simbolo-lime.svg) center/32px auto no-repeat;box-shadow:0 0 0 6px var(--off)}
+  .rota li{position:relative;padding-bottom:30px}
+  .rota li:last-child{padding-bottom:62px}
+  .rota .n{position:absolute;left:-66px;top:-4px;width:44px;height:34px;display:grid;place-items:center;background:var(--teal);color:var(--lima);border:2px solid var(--lima);border-radius:8px;box-shadow:0 0 0 3px var(--teal);font:800 16px/1 var(--cartaz);letter-spacing:.04em}
+  .rota .k{display:block;font:800 12px/1.3 var(--texto);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
+  .rota h3{font-size:26px;line-height:1.05;margin:6px 0 6px}
+  .rota p{color:var(--ink-2)}
+  .crm{margin-top:28px;color:var(--ink-2);padding-left:14px;border-left:3px solid var(--teal)}
+  .crm b{color:var(--teal)}
+  .video{margin-top:28px;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden}
+  .video iframe,.video video{width:100%;height:100%;border:0;display:block}
+
+  .prova{padding:8px 0 56px}
+  .mural{display:grid;gap:14px;margin-top:26px;max-width:560px}
+  .zap{background:#0C1B1F;border-radius:20px;padding:16px;display:grid;gap:8px;align-content:start}
+  .zap img{border-radius:10px;height:auto;width:100%}
+  .zap img.curta{width:auto;max-width:100%}
+  .zap figcaption{color:var(--mist);font-size:14px;margin-top:6px}
+  .zap figcaption b{display:block;color:var(--off);font-family:var(--cartaz);font-size:18px;letter-spacing:.01em}
+  /* números em ficha técnica (como na v5): o número à esquerda, o que ele mede à direita */
+  .numeros{display:grid;margin-top:34px;border-top:1.5px solid var(--teal)}
+  .numeros div{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:baseline;gap:12px;padding:16px 0;border-bottom:1.5px solid var(--linha)}
+  .numeros dt{font:800 clamp(24px,7.6vw,34px)/1 var(--cartaz);letter-spacing:-.02em;white-space:nowrap}
+  .numeros dd{font-size:14px;color:var(--ink-2);line-height:1.35}
+  .fonte{font-size:12px;color:var(--ink-2);margin-top:12px}
+
+  .fecho{padding:52px 0 56px;position:relative;overflow:hidden}
+  .fecho h2{font-size:34px;color:var(--off)}
+  .fecho h2 .lm{color:var(--lima)}
+  .fecho p{color:var(--mist);margin-top:14px;max-width:30em}
+  .fecho .btn{width:100%;margin-top:26px}
+  footer{background:var(--abyss);color:var(--mist);padding:28px 0 30px;font-size:12px}
+  footer img{height:22px;width:auto;margin-bottom:14px}
+  footer .legal{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
+  footer a{color:var(--off);font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+
+  /* celular estreito (320 a 360 px): os títulos com destaque não podem passar da tela */
+  @media (max-width:360px){.metodo h2,.prova h2,.fecho h2{font-size:29px} #pronto{font-size:37px}}
+  /* ===== tablet ===== */
+  @media (min-width:600px){
+    .wrap{padding:0 40px}
+    .entrada-wrap>.lado{padding-left:40px;padding-right:40px}
+    .entrada-wrap .copia,#entrada{max-width:560px;margin-left:auto;margin-right:auto}
+    .placas{grid-template-columns:repeat(3,minmax(0,170px))}
+    .conf .btn,.fecho .btn{width:auto;min-width:340px}
+  }
+  @media (min-width:600px) and (max-width:1099px){.destaque{max-width:560px}}
+  /* ===== computador: a mesma entrada do celular, numa coluna no centro, sem foto (Ítalo, 24/11/2026: "só perguntas") ===== */
+  @media (min-width:1100px){
+    :root{--respiro:clamp(24px,calc(50vh - 270px),220px);--logo:32px}
+    .topo{padding-top:30px}
+    .topo img{height:32px}
+    .entrada-wrap>.lado{padding:24px 40px 24px}
+    .copia h1{font-size:60px}
+    .logica{font-size:20px;margin-top:12px}
+    .entrada-wrap .copia{max-width:1100px}
+    #entrada{max-width:640px;margin-top:18px;padding:20px 28px 26px}
+    .passo{margin-top:12px}
+    .pergunta{font-size:38px}
+    .opcoes{grid-template-columns:1fr 1fr}
+    .passo[data-passo="2"]{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-items:start}
+    .passo[data-passo="2"] legend,.passo[data-passo="2"] .nota{grid-column:1/-1}
+    .opcao{min-height:60px}
+    .parc{padding:44px 0 48px}
+    .parc .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:56px;align-items:center}
+    .placas{grid-template-columns:repeat(3,minmax(0,200px));margin-top:0;gap:22px}
+    .pp b{font-size:18px;letter-spacing:.01em;padding-top:13px}
+    .conf{padding:40px 0 80px}
+    .conf .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:72px;align-items:center}
+    #pronto{font-size:72px}
+    .destaque{margin-top:0;max-width:520px;justify-self:end}
+    .metodo{padding:96px 0 100px}
+    .metodo h2,.prova h2,.fecho h2{font-size:56px;max-width:16em}
+    .rota{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px;padding:108px 0 0}
+    .rota::before{left:calc(50% - 50vw);right:30px;top:0;bottom:auto;width:auto;height:52px;border-radius:0 26px 26px 0;background:repeating-linear-gradient(90deg,var(--lima) 0 30px,transparent 30px 52px) left center/calc(100% - 44px) 5px no-repeat,var(--teal)}
+    .rota::after{left:auto;right:0;bottom:auto;top:-10px}
+    .rota li,.rota li:last-child{padding:0}
+    .rota .n{left:0;top:-100px}
+    .prova{padding:0 0 100px}
+    .numeros{grid-template-columns:repeat(4,1fr)}
+    .numeros div{display:block;padding:18px 16px 20px 0}
+    .numeros dd{margin-top:8px}
+    .numeros dt{font-size:44px}
+    .fecho{padding:84px 0}
+    .fecho .wrap{display:flex;align-items:center;justify-content:space-between;gap:56px}
+    .fecho .btn{margin-top:0;flex:none}
+  }
+  /* notebook de tela baixa (1366 x 768 com a barra do navegador fica com uns 650 px) */
+  @media (min-width:1100px) and (max-height:780px){ .copia h1{font-size:48px} .logica{font-size:18px} .pergunta{font-size:32px} .opcao{min-height:54px} }
+  @media (min-width:1100px) and (max-height:640px){ .copia h1{font-size:40px} .logica{font-size:16px} #entrada{padding:14px 24px 18px} .pergunta{font-size:28px} .opcao{min-height:48px} }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="config.js"></script>
+<script>
+  // Medição: grava cada passo do visitante no Supabase e nas ferramentas configuradas no config.js (o mesmo código da página no ar)
+  const CFG = window.R3_CONFIG || {};
+  const UTM = {};
+  new URLSearchParams(location.search).forEach((v, k) => { if (k.startsWith('utm_')) UTM[k] = v; });
+  const novoId = () => crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2);
+  let VISITANTE_ID;
+  try { VISITANTE_ID = localStorage.getItem('r3_visitante') || novoId(); localStorage.setItem('r3_visitante', VISITANTE_ID); }
+  catch (err) { VISITANTE_ID = novoId(); }
+
+  function supabase(path, body) {
+    if (!CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY) return Promise.resolve();
+    return fetch(CFG.SUPABASE_URL + '/rest/v1/' + path, {
+      method: 'POST', keepalive: true, body: JSON.stringify(body),
+      headers: {'Content-Type': 'application/json', apikey: CFG.SUPABASE_ANON_KEY,
+                Authorization: 'Bearer ' + CFG.SUPABASE_ANON_KEY, Prefer: 'return=minimal'}
+    }).catch(err => console.error(err));
+  }
+
+  window.dataLayer = window.dataLayer || [];
+  if (CFG.GA4_ID) {
+    const s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + CFG.GA4_ID;
+    document.head.appendChild(s);
+    window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('js', new Date()); gtag('config', CFG.GA4_ID);
+  }
+  if (CFG.META_PIXEL_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', CFG.META_PIXEL_ID); fbq('track', 'PageView');
+  }
+  // ZappZen: o script guarda UTM e ids de clique (gclid, fbclid...) e acrescenta página e referrer em cada envio
+  const ZAPPZEN_URL = CFG.ZAPPZEN_DOMINIO && CFG.ZAPPZEN_CHAVE ? CFG.ZAPPZEN_DOMINIO.replace(/\/+$/, '') + '/api/f/' + CFG.ZAPPZEN_CHAVE : '';
+  if (ZAPPZEN_URL) {
+    const s = document.createElement('script');
+    s.async = true; s.src = ZAPPZEN_URL + '/script.js';
+    document.head.appendChild(s);
+  }
+  if (CFG.CLARITY_ID) {
+    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script",CFG.CLARITY_ID);
+  }
+
+  // Registra o evento no banco e em todas as ferramentas ativas
+  function track(event, params = {}) {
+    supabase('eventos', {visitante_id: VISITANTE_ID, evento: event, etapa: params.etapa ?? null, campo: params.campo ?? null,
+                         utm_source: UTM.utm_source ?? null, utm_medium: UTM.utm_medium ?? null, utm_campaign: UTM.utm_campaign ?? null});
+    try {
+      if (window.gtag) gtag('event', event, params);
+      if (window.fbq) {
+        if (event === 'form_submit') fbq('track', 'Lead', params);
+        else if (event === 'whatsapp_click') fbq('track', 'Contact', params);
+        else fbq('trackCustom', event, params);
+      }
+      if (window.clarity) clarity('event', event);
+    } catch (err) { console.error(err); }
+  }
+  track('page_view');
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="seta" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<header class="topo escuro"><div class="wrap"><img src="assets/r3-logo-ondark.svg" alt="R3 Company" width="131" height="32"></div></header>
+
+<!-- ENTRADA: 3 telas obrigatórias antes da página (pedido do Ítalo, 24/11/2026; o e-mail saiu a pedido dele) -->
+<main class="entrada-wrap escuro" data-passo="1" data-tipo="escolha">
+  <div class="lado">
+    <div class="copia">
+      <h1>Mais compradores <span class="hl">no seu pátio.</span></h1>
+      <p class="logica">Anúncio sozinho traz curioso. Com a&nbsp;R3, vira <b>visita marcada</b>.</p>
+    </div>
+
+    <form id="entrada" class="claro" novalidate>
+      <div class="prog"><button type="button" class="voltar" id="voltar" aria-label="Voltar" hidden><svg aria-hidden="true"><use href="#seta"/></svg></button><span id="progresso" class="tab">1 de 3</span><div class="estrada" aria-hidden="true"><i></i><i></i><i></i></div></div>
+
+      <fieldset class="passo" data-passo="1">
+        <legend><h2 class="pergunta" id="p1" tabindex="-1">Qual é o seu cargo na loja?</h2></legend>
+        <div class="opcoes">
+          <label class="opcao"><input type="radio" name="cargo" value="Dono ou sócio" aria-describedby="erro-cargo"><span>Dono ou sócio</span><svg aria-hidden="true"><use href="#seta"/></svg></label>
+          <label class="opcao"><input type="radio" name="cargo" value="Gerente" aria-describedby="erro-cargo"><span>Gerente</span><svg aria-hidden="true"><use href="#seta"/></svg></label>
+          <label class="opcao"><input type="radio" name="cargo" value="Vendedor" aria-describedby="erro-cargo"><span>Vendedor</span><svg aria-hidden="true"><use href="#seta"/></svg></label>
+          <label class="opcao"><input type="radio" name="cargo" value="Marketing" aria-describedby="erro-cargo"><span>Marketing</span><svg aria-hidden="true"><use href="#seta"/></svg></label>
+          <label class="opcao"><input type="radio" name="cargo" value="Outro" aria-describedby="erro-cargo"><span>Outro</span><svg aria-hidden="true"><use href="#seta"/></svg></label>
+        </div>
+        <p class="erro-msg" id="erro-cargo" role="alert">Escolha uma opção.</p>
+      </fieldset>
+
+      <fieldset class="passo" data-passo="2" hidden>
+        <legend><h2 class="pergunta" id="p2" tabindex="-1">Como a gente fala com você?</h2></legend>
+        <p class="nota" id="nota-whats">Ao continuar, a R3 já recebe estes dados, só para falar com você. <a href="politica.html" target="_blank" rel="noopener">Política de privacidade</a></p>
+        <div class="campo">
+          <label for="nome">Seu nome</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="Nome e sobrenome" maxlength="80" required aria-describedby="erro-nome">
+          <p class="erro-msg" id="erro-nome" role="alert">Escreva o seu nome.</p>
+        </div>
+        <div class="campo">
+          <label for="whats">Seu WhatsApp, com DDD</label>
+          <input id="whats" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel" enterkeyhint="next" placeholder="(98) 99999-0000" required aria-describedby="erro-whats nota-whats">
+          <p class="erro-msg" id="erro-whats" role="alert">Confira o DDD e o número.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="passo" data-passo="3" hidden>
+        <legend><h2 class="pergunta" id="p3" tabindex="-1">Quantos carros a loja vende por mês?</h2></legend>
+        <div class="opcoes">
+          <label class="opcao"><input type="radio" name="vendas_mes" value="Até 5" aria-describedby="erro-vendas"><span>Até 5</span><svg aria-hidden="true"><use href="#seta"/></svg></label>
+          <label class="opcao"><input type="radio" name="vendas_mes" value="6 a 15" aria-describedby="erro-vendas"><span>6 a 15</span><svg aria-hidden="true"><use href="#seta"/></svg></label>
+          <label class="opcao"><input type="radio" name="vendas_mes" value="16 a 30" aria-describedby="erro-vendas"><span>16 a 30</span><svg aria-hidden="true"><use href="#seta"/></svg></label>
+          <label class="opcao"><input type="radio" name="vendas_mes" value="Mais de 30" aria-describedby="erro-vendas"><span>Mais de 30</span><svg aria-hidden="true"><use href="#seta"/></svg></label>
+        </div>
+        <p class="erro-msg" id="erro-vendas" role="alert">Escolha uma faixa.</p>
+        <p class="apoio">Último passo. Depois, a R3 chama você no WhatsApp.</p>
+      </fieldset>
+
+
+      <div class="acoes">
+        <button type="submit" class="btn btn-teal" id="avancar"><span>Continuar</span><svg aria-hidden="true"><use href="#arr"/></svg></button>
+      </div>
+    </form>
+
+  </div>
+
+</main>
+
+<!-- PÁGINA: curta e objetiva, depois da entrada -->
+<div id="pagina">
+  <section class="conf escuro">
+    <div class="wrap">
+      <div>
+        <span class="rotulo so-novo">Recebido</span><span class="rotulo so-volta">Que bom ver você de novo</span>
+        <h1 id="pronto" tabindex="-1">As suas respostas já chegaram <span class="hl">à R3.</span></h1>
+        <p class="conf-txt so-novo">Um especialista da R3 vai chamar você no WhatsApp <b id="seuWhats" class="tab"></b>.</p>
+        <button type="button" class="so-novo" id="corrigir" aria-label="Número errado? Corrigir o WhatsApp">Número errado? Corrigir</button>
+        <p class="conf-txt so-volta">Se ainda não falou com a gente, chame agora no WhatsApp.</p>
+        <a class="btn btn-lima" href="https://wa.me/5598983465750?text=Ol%C3%A1!%20Quero%20conhecer%20a%20R3%20para%20minha%20loja." target="_blank" rel="noopener"><span>Chamar a R3 agora</span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+        <p class="salve">Ou salve o nosso número: <span class="tab">(98) 98346-5750</span>.</p>
+      </div>
+      <!-- Print real do grupo da ADS (liberado pelo Ítalo em 22/11/2026), nomes borrados -->
+      <figure class="zap destaque">
+        <p class="aspas">“Mais um carro vendido com sucesso pelo tráfego.”</p>
+        <img src="assets/img/prova_ads.webp" alt="Mensagens no grupo da ADS Veículos com a R3: Mais um carro vendido com sucesso pelo tráfego. Bom dia, que bênção. Bom diaaa, vumbora pra mais" width="736" height="608" loading="lazy">
+        <figcaption><b>ADS Veículos</b>Cliente da R3 há mais de 2 anos. Mensagem real do grupo, com os nomes borrados.</figcaption>
+      </figure>
+    </div>
+  </section>
+</div>
+
+<!-- Clientes parceiros em placa, com os anos de parceria (confirmados pelo Ítalo em 10/11/2026). Aparece na entrada e na página -->
+<div class="parc">
+  <div class="wrap">
+    <span class="rotulo">Lojas que trabalham com a R3</span>
+    <ul class="placas">
+      <li class="placa"><div class="pp"><i></i><b>Atalaia</b><em>Veículos</em></div><span>mais de 3 anos de parceria</span></li>
+      <li class="placa"><div class="pp"><i></i><b>Alexandra</b><em>Veículos</em></div><span>mais de 2 anos de parceria</span></li>
+      <li class="placa"><div class="pp"><i></i><b>ADS</b><em>Veículos</em></div><span>mais de 2 anos de parceria</span></li>
+    </ul>
+  </div>
+</div>
+
+<div class="pagina-resto">
+  <section class="metodo claro">
+    <div class="wrap">
+      <span class="rotulo">Método R3</span>
+      <h2>O caminho do cliente <span class="hl">até o seu pátio.</span></h2>
+      <p class="sub so-novo" id="metodoSub"></p>
+      <ol class="rota">
+        <li><span class="n">01</span><span class="k">Anúncio</span><h3>Para quem procura carro</h3><p>O seu estoque aparece para quem procura carro na sua região, no Instagram e no Facebook.</p></li>
+        <li><span class="n">02</span><span class="k">Atendimento</span><h3>Resposta em segundos</h3><p>A IA da R3 responde no WhatsApp da loja, a qualquer hora, até de madrugada.</p></li>
+        <li><span class="n">03</span><span class="k">Visita</span><h3>Dia e hora marcados</h3><p>A conversa leva quem tem entrada ou troca a marcar a visita à loja.</p></li>
+        <li><span class="n">04</span><span class="k">No pátio</span><h3>Seu vendedor recebe</h3><p>Com tudo conversado antes. A venda segue com o seu time.</p></li>
+      </ol>
+      <p class="crm"><b>Você acompanha tudo no CRM da R3</b>, até quem veio à loja.</p>
+      <div class="video" id="video" hidden></div>
+    </div>
+  </section>
+
+  <!-- Prints reais dos grupos (liberados pelo Ítalo em 22/11/2026), nomes e telefone borrados.
+       Clientes e tempo de empresa sempre em itens separados (pedido do Ítalo, 22/11/2026). -->
+  <section class="prova claro">
+    <div class="wrap">
+      <span class="rotulo">Quem conta é o cliente</span>
+      <h2>“Vendemos um Pulse <span class="hl">pelo método R3.</span>”</h2>
+      <p class="sub">Mensagens reais do grupo de WhatsApp da R3 com a Atalaia Veículos. Os nomes foram borrados.</p>
+      <div class="mural">
+        <figure class="zap"><img src="assets/img/prova_atalaia_pulse.webp" alt="Mensagem no grupo da Atalaia com a R3: Segunda feira começamos com tudo, vendemos um Pulse pelo método R3" width="540" height="170" loading="lazy"><img src="assets/img/prova_atalaia_visitas.webp" alt="Mensagem no grupo da Atalaia: 2 visitas agendada, 1 venda concluída" width="477" height="190" loading="lazy"><img class="curta" src="assets/img/prova_atalaia_kicks.webp" alt="Mensagem no grupo da Atalaia: Sinal vendas Kicks" width="362" height="74" loading="lazy"><figcaption><b>Atalaia Veículos</b>Cliente da R3 há mais de 3 anos.</figcaption></figure>
+      </div>
+      <dl class="numeros">
+        <div><dt>+25</dt><dd>clientes atendidos</dd></div>
+        <div><dt>4 anos</dt><dd>no mercado automotivo</dd></div>
+        <div><dt>R$ 1 mi</dt><dd>em estoque gerenciado hoje</dd></div>
+        <div><dt>R$ 500 mil</dt><dd>investidos em anúncios</dd></div>
+      </dl>
+      <p class="fonte">Números da própria R3, out/2026.</p>
+    </div>
+  </section>
+
+  <section class="fecho escuro">
+    <div class="wrap">
+      <div>
+        <h2>O próximo cliente da sua loja pode chamar <span class="lm">hoje à noite.</span></h2>
+        <p>Com a R3, ele é respondido na hora.</p>
+      </div>
+      <a class="btn btn-lima" href="https://wa.me/5598983465750?text=Ol%C3%A1!%20Quero%20conhecer%20a%20R3%20para%20minha%20loja." target="_blank" rel="noopener"><span>Chamar a R3 agora</span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/r3-logo-ondark.svg" alt="R3 Company" width="90" height="22" loading="lazy">
+    <div class="legal"><span>R3 COMPANY LTDA · CNPJ&nbsp;58.531.279/0001-10 · São&nbsp;Luís,&nbsp;MA</span><a href="politica.html">Política de privacidade</a></div>
+  </div>
+</footer>
+
+<script>
+  // ===== Entrada: 3 telas obrigatórias antes da página =====
+  // Vídeo opcional da página (link .mp4 ou embed do YouTube/Vimeo). Vazio = nada aparece.
+  const DEMO_VIDEO_URL = "";
+  // Opcional: webhook extra que também recebe o lead (CRM, n8n, Make...). Os leads já vão para o Supabase e o ZappZen pelo config.js.
+  const FORM_ENDPOINT = "";
+  const ORIGEM = 'landing-carros-entrada';
+  const VERSAO = 'lp-carros-entrada';
+  const DONE_KEY = 'r3_lead_enviado';
+
+  const raiz = document.documentElement;
+  const palco = document.querySelector('.entrada-wrap');
+  const form = document.getElementById('entrada');
+  const passos = [...form.querySelectorAll('.passo')];
+  const TOTAL = passos.length;
+  const progresso = document.getElementById('progresso');
+  const btnVoltar = document.getElementById('voltar');
+  const btnAvancar = document.getElementById('avancar');
+  const nome = document.getElementById('nome'), whats = document.getElementById('whats');
+  let passo = 1, toque = 0, corrigindo = false, enviado = false, mudouEm = 0;
+
+  const primeiroNome = () => { const n = nome.value.trim().split(/\s+/)[0] || ''; return n ? n[0].toUpperCase() + n.slice(1) : ''; };
+  const valor = (campo) => form.elements[campo].value;
+
+  function mostraPasso(n, foco = true) {
+    passo = n; mudouEm = Date.now();
+    passos.forEach((p, i) => { p.hidden = i !== n - 1; });
+    palco.dataset.passo = form.dataset.passo = n;
+    palco.dataset.tipo = passos[n - 1].querySelector('input[type=radio]') ? 'escolha' : 'campo';
+    palco.classList.remove('marcado');
+    progresso.textContent = `${n} de ${TOTAL}`;
+    btnVoltar.hidden = n === 1 && !corrigindo;
+    btnAvancar.querySelector('span').textContent = corrigindo ? 'Salvar o número' : n === TOTAL ? 'Quero clientes no pátio' : 'Continuar';
+    document.getElementById('p3').textContent = primeiroNome() ? `${primeiroNome()}, quantos carros a loja vende por mês?` : 'Quantos carros a loja vende por mês?';
+    if (foco) {
+      const alvo = corrigindo ? whats : passos[n - 1].querySelector('input:not([type=radio])') || passos[n - 1].querySelector('.pergunta');
+      alvo.focus({ preventScroll: true });
+      scrollTo(0, 0);
+    }
+  }
+
+  // Validação: cada regra devolve true quando o campo está certo
+  const digitos = (v) => { let d = v.replace(/\D/g, ''); if (d.length > 11 && d.startsWith('55')) d = d.slice(2); return d.replace(/^0+/, ''); };
+  const foneOk = (v) => { const d = digitos(v); return /^[1-9][1-9]/.test(d) && (d.length === 10 || (d.length === 11 && d[2] === '9')); };
+  const regras = {
+    cargo: () => !!valor('cargo'),
+    nome: () => /\p{L}.*\p{L}/u.test(nome.value.trim()),
+    whatsapp: () => foneOk(whats.value),
+    vendas_mes: () => !!valor('vendas_mes'),
+  };
+  const elementos = (campo) => { const el = form.elements[campo]; return el instanceof RadioNodeList ? [...el] : [el]; };
+  function marca(campo, certo) {
+    elementos(campo)[0].closest('.campo,fieldset').classList.toggle('erro', !certo);
+    elementos(campo).forEach((el) => el.setAttribute('aria-invalid', String(!certo)));
+  }
+  function valida(n) {
+    let primeiro = null;
+    [...new Set([...passos[n - 1].querySelectorAll('input')].map((el) => el.name))].forEach((campo) => {
+      const certo = regras[campo]();
+      marca(campo, certo);
+      if (!certo) { track('form_error', { etapa: n, campo }); primeiro = primeiro || elementos(campo)[0]; }
+    });
+    if (primeiro) primeiro.focus();
+    return !primeiro;
+  }
+  // o erro some assim que o campo fica certo
+  form.addEventListener('input', (e) => { const campo = e.target.name; if (regras[campo] && elementos(campo)[0].closest('.campo,fieldset').classList.contains('erro') && regras[campo]()) marca(campo, true); });
+
+  // Máscara do WhatsApp: aceita 10 ou 11 dígitos com o DDD (o preenchimento automático pode vir com +55 na frente)
+  const formata = (d) => d.length > 10 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}` : d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d;
+  whats.addEventListener('input', () => { whats.value = formata(digitos(whats.value).slice(0, 11)); });
+  // Celular digitado sem o 9 (o costume de antes de 2016, comum em São Luís): a R3 recebe com o 9, que é o número
+  // de WhatsApp de hoje. Fixo (2 a 5 depois do DDD) fica como foi digitado.
+  const normaliza = (v) => { const d = digitos(v); return d.length === 10 && /[6-9]/.test(d[2]) ? d.slice(0, 2) + '9' + d.slice(2) : d; };
+  // Enter no nome vai para o WhatsApp, em vez de acusar erro no campo que a pessoa nem viu
+  nome.addEventListener('keydown', (e) => { if (e.key === 'Enter' && regras.nome() && !whats.value) { e.preventDefault(); whats.focus(); } });
+
+
+  // Escolha por toque ou clique avança sozinha, até na opção que já estava marcada (quem voltou não precisa trocar);
+  // pelo teclado as setas só marcam, e o Enter confirma
+  form.addEventListener('pointerdown', (e) => { if (e.target.closest('.opcao')) toque = Date.now(); });
+  form.addEventListener('change', (e) => { if (e.target.type === 'radio') palco.classList.add('marcado'); });
+  form.addEventListener('click', (e) => {
+    if (e.target.type !== 'radio') return;
+    // toque duplo: o segundo toque cai na tela nova e não pode marcar uma resposta sem querer
+    if (Date.now() - mudouEm < 300) { e.preventDefault(); return; }
+    if (Date.now() - toque > 1500) return;
+    toque = 0; palco.classList.add('marcado'); avanca();
+  });
+  form.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.type === 'radio') { e.preventDefault(); avanca(); } });
+  form.addEventListener('submit', (e) => { e.preventDefault(); avanca(); });
+  btnVoltar.addEventListener('click', () => { if (corrigindo) { corrigindo = false; mostraPagina(true); } else mostraPasso(passo - 1); });
+
+  function avanca() {
+    if (!valida(passo)) return;
+    if (passos[passo - 1].contains(whats)) whats.value = formata(normaliza(whats.value));
+    track('form_step_complete', { etapa: passo });
+    if (corrigindo) { corrigindo = false; enviaLead('completo', TOTAL); mostraPagina(true); return; }
+    if (passo < TOTAL) {
+      // Lead parcial: com nome e WhatsApp em mãos, a R3 já consegue chamar mesmo se a pessoa parar aqui (a tela 2 avisa)
+      if (passo >= 2) enviaLead('parcial', passo);
+      mostraPasso(passo + 1);
+      return;
+    }
+    if (enviado) return;
+    enviado = true;
+    enviaLead('completo', passo);
+    track('form_submit', { cargo: valor('cargo'), vendas_mes: valor('vendas_mes') });
+    try { localStorage.setItem(DONE_KEY, '1'); } catch (err) {}
+    mostraPagina(true);
+  }
+
+  // Mesmo id em todos os envios do visitante: o banco e o ZappZen atualizam o lead em vez de duplicar
+  const LEAD_ID = novoId();
+  function enviaLead(status, etapa) {
+    const data = Object.fromEntries(new FormData(form));
+    data.nome = (data.nome || '').trim();
+    Object.assign(data, { lead_id: LEAD_ID, status, etapa, origem: ORIGEM }, UTM);
+    const envios = [supabase('rpc/salvar_lead', { dados: data })];
+    if (FORM_ENDPOINT) envios.push(fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), keepalive: true }).catch((err) => console.error(err)));
+    if (ZAPPZEN_URL && (status === 'completo' || CFG.ZAPPZEN_PARCIAL !== false)) sendZappZen(data);
+    return Promise.all(envios);
+  }
+
+  // ZappZen: destino principal dos leads. É o envio da página no ar, com os campos desta entrada.
+  // Roda à parte, sem await: uma falha lá não trava a página. Nomes legíveis porque aparecem assim para o vendedor.
+  function sendZappZen(data) {
+    const dados = {
+      nome: data.nome, whatsapp: data.whatsapp,
+      'Cargo': data.cargo, 'Carros vendidos por mês': data.vendas_mes,
+      'Versão da página': VERSAO, 'Status do formulário': data.status, 'Origem': data.origem,
+      'Id do lead': data.lead_id, 'Id do visitante': VISITANTE_ID
+    };
+    Object.keys(dados).forEach(k => { if (dados[k] === undefined || dados[k] === '') delete dados[k]; });
+    // Se o script ainda não carregou, ou se o envio dele falhar na rede, manda direto para o endereço (com as UTM da URL)
+    const direto = () => fetch(ZAPPZEN_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=UTF-8'}, body:JSON.stringify({...dados, ...UTM}), keepalive:true})
+      .then(r => r.json().catch(() => ({ok: r.ok})));
+    const envio = window.ZappZen ? Promise.resolve(window.ZappZen.enviar(dados)).catch(direto) : direto();
+    envio.then(r => { if (r && r.ok === false) console.warn('ZappZen:', r.erro || r); }).catch(err => console.error(err));
+  }
+
+  // A página depois da entrada
+  const pronto = document.getElementById('pronto');
+  function mostraPagina(foco) {
+    raiz.classList.add('pronto');
+    // o segundo toque de um toque duplo não pode cair no botão do WhatsApp que aparece no lugar
+    if (foco) { document.body.style.pointerEvents = 'none'; setTimeout(() => { document.body.style.pointerEvents = ''; }, 450); }
+    if (primeiroNome() && whats.value) {
+      raiz.classList.remove('de-volta');
+      pronto.innerHTML = 'Pronto, <span></span>. <span class="hl">Recebemos.</span>';
+      pronto.firstElementChild.textContent = primeiroNome();
+      document.getElementById('seuWhats').textContent = whats.value;
+      document.getElementById('metodoSub').textContent = `Para uma loja que vende ${valor('vendas_mes').toLowerCase()} carros por mês, é este o caminho que a R3 faz todo dia.`;
+    }
+    if (foco) { scrollTo(0, 0); pronto.focus({ preventScroll: true }); }
+  }
+  document.getElementById('corrigir').addEventListener('click', () => { corrigindo = true; raiz.classList.remove('pronto'); mostraPasso(2); });
+
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href*="wa.me"]')) track('whatsapp_click'); });
+
+  // Teclado do celular: o Safari não encolhe a página quando ele abre. Com a classe .teclado o título sai e o cartão
+  // sobe, e o campo fica à vista sem a página rolar. Zoom de pinça não conta como teclado.
+  const vv = window.visualViewport;
+  if (vv) vv.addEventListener('resize', () => {
+    const aberto = vv.scale < 1.05 && innerHeight - vv.height > 140;
+    if (aberto !== raiz.classList.contains('teclado')) { raiz.classList.toggle('teclado', aberto); scrollTo(0, 0); }
+  });
+
+  if (DEMO_VIDEO_URL) {
+    const v = document.getElementById('video');
+    v.innerHTML = /youtube|vimeo/.test(DEMO_VIDEO_URL) ? `<iframe src="${DEMO_VIDEO_URL}" title="Vídeo da R3" allow="fullscreen" allowfullscreen loading="lazy"></iframe>` : `<video src="${DEMO_VIDEO_URL}" controls playsinline preload="none"></video>`;
+    v.hidden = false;
+    v.addEventListener('play', () => track('video_play'), { capture: true, once: true });
+  }
+
+  // Abertura: quem já respondeu neste aparelho (ou a prévia com ?semmodal) vai direto para a página; ?refazer mostra a entrada de novo
+  if (raiz.classList.contains('pronto')) mostraPagina(false);
+  else { mostraPasso(1, false); track('form_open'); }
+</script>
+</body>
+</html>
